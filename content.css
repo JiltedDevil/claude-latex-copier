@@ -1,0 +1,41 @@
+/* Hover affordance on KaTeX formulas. Gated on data-latex-copier-attached
+   so it only applies once content.js has bound click handlers — avoids a
+   flash of "clickable" styling before the listener actually exists, and
+   raises specificity above claude.ai's own .katex rules. */
+.katex[data-latex-copier-attached] {
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background-color 0.15s ease;
+}
+
+.katex[data-latex-copier-attached]:hover {
+  background-color: rgba(100, 150, 255, 0.1);
+}
+
+/* Tooltip. Positioned by JS (left/top set inline); transform shifts it to
+   sit centered above the formula with an 8px gap. pointer-events:none so
+   the tooltip never steals clicks during its fade-out. */
+.latex-copier-tooltip {
+  position: absolute;
+  z-index: 2147483647;
+  transform: translate(-50%, calc(-100% - 4px));
+  padding: 4px 8px;
+  background-color: rgba(20, 20, 20, 0.92);
+  color: #fff;
+  font-size: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.latex-copier-tooltip--visible {
+  opacity: 1;
+  transform: translate(-50%, calc(-100% - 8px));
+}
